@@ -2,30 +2,37 @@ pattern = "roygbv"
           #012345
 starting_waypoint = 'r'
 
-program = ""
-with open('input.txt', 'r') as file:
-    for line in file:
-        program += line
+def get_program_distance(program: str) -> int:
+    distance = 0
+    current_waypoint = starting_waypoint
+    while program:
+        next_waypoint = program[0]
 
-distance = 0
-current_waypoint = starting_waypoint
-while program:
-    next_waypoint = program[0]
+        current_index = pattern.index(current_waypoint)
+        next_index = pattern.index(next_waypoint)
+        new_distance = get_waypoint_distance(current_index, next_index)
 
-    next_index = pattern.index(next_waypoint)
-    current_index = pattern.index(current_waypoint)
+        distance += new_distance
 
-    new_distance = 0
+        current_waypoint = next_waypoint
+        program = program[1:]
+
+    return distance
+
+def get_waypoint_distance(current_index: int, next_index: int) -> int:
+    distance = 0
     while current_index != next_index:
         current_index = (current_index + 1) % 6
-        new_distance += 1
+        distance += 1
 
-    if new_distance != 0:
-        distance += new_distance
-    else:
-        distance += 6 # moved to the same letter, on the next part of the repeating pattern.
+    if distance == 0: # moved to the same letter, on the next part of the repeating pattern.
+        return 6
+    return distance
 
-    current_waypoint = next_waypoint
-    program = program[1:]
+if __name__ == '__main__':
+    program = ""
+    with open('input.txt', 'r') as file:
+        for line in file:
+            program += line
 
-print("Distance:", distance)
+    print("Distance:", get_program_distance(program))
