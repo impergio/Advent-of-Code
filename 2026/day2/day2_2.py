@@ -13,10 +13,10 @@ def rearrange_program(program: str) -> str:
 
         rearranged += next_waypoint
 
-        program = remove_waypoint(program, next_waypoint)
-
         current_waypoint = next_waypoint
 
+        program = remove_waypoint(program, next_waypoint)
+        
         if not program:
             break
         

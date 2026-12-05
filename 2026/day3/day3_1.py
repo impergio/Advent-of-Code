@@ -7,13 +7,13 @@ def get_num_squares(grid: list[str]) -> int:
     return num_squares
 
 def get_valid_squares(grid: list[str], row: int, col: int) -> int:
+    square_count = 0
+    grid_width = len(grid[row])
     # top left square is grid[row, col]
     # top right square is grid[row, col + steps]
     # bottom left square is grid[row + steps, col]
     # bottom right square is grid[row + steps, col + steps]
     
-    square_count = 0
-    grid_width = len(grid[row])
     steps = 1
     for i in range(col + 1, grid_width):
         if grid[row][i] == '#': # Top right
